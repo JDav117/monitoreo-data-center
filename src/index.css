@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #cbd5e1;
+  background-color: #070b11;
+  /* Blueprint grid + suaves halos */
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(0, 224, 212, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 100%, rgba(255, 122, 26, 0.07), transparent 45%),
+    linear-gradient(rgba(38, 52, 74, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 52, 74, 0.35) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+/* CRT scanlines sutiles */
+.scanline {
+  position: relative;
+}
+.scanline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Marco con corner-brackets (HUD) */
+.hud-frame {
+  position: relative;
+  border: 1px solid #1c2735;
+  background: linear-gradient(180deg, rgba(14, 20, 29, 0.85), rgba(7, 11, 17, 0.85));
+}
+.hud-frame::before,
+.hud-frame::after,
+.hud-frame > .corner-tr,
+.hud-frame > .corner-bl {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #ff7a1a;
+  border-style: solid;
+  pointer-events: none;
+}
+.hud-frame::before { top: -1px; left: -1px;  border-width: 2px 0 0 2px; }
+.hud-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.hud-frame > .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.hud-frame > .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+
+.hud-frame.cyan::before,
+.hud-frame.cyan::after,
+.hud-frame.cyan > .corner-tr,
+.hud-frame.cyan > .corner-bl { border-color: #00e0d4; }
+
+.hud-frame.danger::before,
+.hud-frame.danger::after,
+.hud-frame.danger > .corner-tr,
+.hud-frame.danger > .corner-bl { border-color: #ff3b5c; }
+
+/* Etiqueta tipo "blueprint stamp" */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px dashed currentColor;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.glow { text-shadow: 0 0 10px currentColor; }
+.glow-soft { text-shadow: 0 0 6px rgba(0, 224, 212, 0.45); }
+
+/* Línea de barrido (radar) */
+.sweep-bar {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 224, 212, 0.7), transparent);
+  filter: blur(0.5px);
+  animation: sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Ticker tape */
+.ticker {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ticker > .ticker-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: tickerScroll 38s linear infinite;
+}
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #070b11; }
+::-webkit-scrollbar-thumb { background: #1c2735; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #26344a; }
+
+/* Botón base "tactical" */
+.btn-tactical {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid #26344a;
+  background: #0e141d;
+  color: #cbd5e1;
+  transition: all 0.15s ease;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.btn-tactical:hover { border-color: #ff7a1a; color: #ff7a1a; }
+.btn-tactical:active { transform: translateY(1px); }
+.btn-tactical:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-tactical.primary {
+  background: #ff7a1a;
+  color: #070b11;
+  border-color: #ff7a1a;
+}
+.btn-tactical.primary:hover { background: #ffa05a; border-color: #ffa05a; color: #070b11; }
+
+.btn-tactical.cyan { border-color: #00e0d4; color: #00e0d4; }
+.btn-tactical.cyan:hover { background: rgba(0, 224, 212, 0.12); }
+
+.btn-tactical.danger { border-color: #ff3b5c; color: #ff3b5c; }
+.btn-tactical.danger:hover { background: #ff3b5c; color: #070b11; }

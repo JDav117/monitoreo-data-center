@@ -1,0 +1,21 @@
+{
+  "name": "nexus7-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NEXUS-7 Crisis Console — Realtime backend (Express + Socket.io)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nanoid": "^5.0.9",
+    "socket.io": "^4.8.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
